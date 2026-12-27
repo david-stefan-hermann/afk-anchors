@@ -1,0 +1,8 @@
+# After the client joined: the anchors and the scroll into its hotbar, then the player onto the field.
+gamemode creative @a
+clear @a
+item replace entity @a hotbar.0 with afkanchors:grand_chunk_anchor
+item replace entity @a hotbar.1 with afkanchors:afk_anchor
+item replace entity @a hotbar.2 with afkanchors:overview_scroll
+item replace entity @a hotbar.3 with afkanchors:chunk_anchor
+tp @a 0.5 -60 4.5 180 20

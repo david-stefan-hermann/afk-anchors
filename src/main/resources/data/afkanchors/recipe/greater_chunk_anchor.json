@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AEA",
+    "ECE",
+    "AEA"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_block",
+    "E": "minecraft:ender_pearl",
+    "C": "afkanchors:chunk_anchor"
+  },
+  "result": {
+    "id": "afkanchors:greater_chunk_anchor"
+  }
+}

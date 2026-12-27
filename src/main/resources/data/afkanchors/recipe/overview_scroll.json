@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:ink_sac",
+    "minecraft:ender_eye"
+  ],
+  "result": {
+    "id": "afkanchors:overview_scroll"
+  }
+}

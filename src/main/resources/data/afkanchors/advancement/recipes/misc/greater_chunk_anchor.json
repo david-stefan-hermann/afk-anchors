@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "afkanchors:greater_chunk_anchor"
+      }
+    },
+    "has_chunk_anchor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "afkanchors:chunk_anchor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_chunk_anchor"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "afkanchors:greater_chunk_anchor"
+    ]
+  }
+}

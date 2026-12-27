@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "afkanchors:block/greater_chunk_anchor"
+  }
+}

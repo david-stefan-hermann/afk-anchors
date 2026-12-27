@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "afkanchors",
+  "version": "${version}",
+  "name": "AFK Anchors",
+  "description": "Chunk Anchors keep chunks loaded and ticking without mobs; AFK Anchors place a statue of you that counts as a player, so farms spawn mobs while you are away.",
+  "authors": [
+    "BaconCakeFactory"
+  ],
+  "contact": {
+    "sources": "https://github.com/david-stefan-hermann/afk-anchors"
+  },
+  "license": "MIT",
+  "icon": "assets/afkanchors/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "afkanchors.AFKAnchors"
+    ],
+    "client": [
+      "afkanchors.client.AFKAnchorsClient"
+    ]
+  },
+  "mixins": [
+    "afkanchors.mixins.json",
+    {
+      "config": "afkanchors.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "bcfguidebooklib": ">=1.0.0",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  }
+}

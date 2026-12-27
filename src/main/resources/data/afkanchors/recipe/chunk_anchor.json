@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IAI",
+    "AEA",
+    "IRI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "A": "minecraft:amethyst_shard",
+    "E": "minecraft:ender_pearl",
+    "R": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "afkanchors:chunk_anchor"
+  }
+}

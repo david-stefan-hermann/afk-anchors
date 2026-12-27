@@ -1,0 +1,8 @@
+# A flat grass field around spawn with the three anchors and the scroll in the dev player's hotbar.
+time set noon
+weather clear
+gamerule doDaylightCycle false
+forceload add -32 -32 32 32
+fill -12 -60 -12 12 -50 12 minecraft:air
+fill -12 -61 -12 12 -61 12 minecraft:grass_block
+kill @e[type=minecraft:item]

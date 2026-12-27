@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DYD",
+    "YGY",
+    "DYD"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "Y": "minecraft:ender_eye",
+    "G": "afkanchors:greater_chunk_anchor"
+  },
+  "result": {
+    "id": "afkanchors:grand_chunk_anchor"
+  }
+}

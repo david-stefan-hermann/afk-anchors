@@ -1,0 +1,11 @@
+.gradle/
+build/
+run/
+out/
+.idea/
+*.iml
+*.log
+build.out
+publish.out
+*.out
+Thumbs.db

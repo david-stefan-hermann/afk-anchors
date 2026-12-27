@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "afkanchors.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ConnectionAccessor",
+    "GamePacketListenerMixin",
+    "MannequinAccessor",
+    "PlayerInfoEntryMixin",
+    "PlayerListMixin",
+    "SleepStatusMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

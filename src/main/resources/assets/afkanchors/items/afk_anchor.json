@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "afkanchors:block/afk_anchor"
+  }
+}

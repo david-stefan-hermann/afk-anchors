@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "awake=false,facing=north": {
+      "model": "afkanchors:block/afk_anchor"
+    },
+    "awake=false,facing=east": {
+      "model": "afkanchors:block/afk_anchor",
+      "y": 90
+    },
+    "awake=false,facing=south": {
+      "model": "afkanchors:block/afk_anchor",
+      "y": 180
+    },
+    "awake=false,facing=west": {
+      "model": "afkanchors:block/afk_anchor",
+      "y": 270
+    },
+    "awake=true,facing=north": {
+      "model": "afkanchors:block/afk_anchor_awake"
+    },
+    "awake=true,facing=east": {
+      "model": "afkanchors:block/afk_anchor_awake",
+      "y": 90
+    },
+    "awake=true,facing=south": {
+      "model": "afkanchors:block/afk_anchor_awake",
+      "y": 180
+    },
+    "awake=true,facing=west": {
+      "model": "afkanchors:block/afk_anchor_awake",
+      "y": 270
+    }
+  }
+}

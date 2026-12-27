@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "afkanchors:block/afk_anchor_top",
+    "front": "afkanchors:block/afk_anchor_front",
+    "side": "afkanchors:block/afk_anchor_side",
+    "bottom": "afkanchors:block/afk_anchor_bottom"
+  }
+}

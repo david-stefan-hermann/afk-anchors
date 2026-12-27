@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "ESE",
+    "OOO"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "C": "minecraft:clock",
+    "E": "minecraft:ender_pearl",
+    "S": "minecraft:armor_stand",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "afkanchors:afk_anchor"
+  }
+}

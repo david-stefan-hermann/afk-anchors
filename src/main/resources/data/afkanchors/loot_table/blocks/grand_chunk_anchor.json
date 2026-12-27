@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "afkanchors:blocks/grand_chunk_anchor",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "afkanchors:grand_chunk_anchor"
+        }
+      ]
+    }
+  ]
+}
