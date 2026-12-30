@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+- **Limits**: when an anchor is refused, the item count in your hand is right at once; it showed one too few before.
+- **AFK Anchor**: the statue no longer keeps burning after lightning, burning arrows or fireballs, and potions and
+  beacons no longer leave an effect on it that never runs out.
+
 ## 0.1.0
 - **Chunk Anchors** in three sizes (1 x 1, 3 x 3, 5 x 5 chunks) keep chunks loaded and ticking without spawning mobs;
   a map picks the chunks.

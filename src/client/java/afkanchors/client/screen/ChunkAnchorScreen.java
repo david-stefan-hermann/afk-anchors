@@ -169,15 +169,16 @@ public class ChunkAnchorScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(g, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        super.extractBackground(g);
         AnchorUi.stone(g, left, top, WIDTH, HEIGHT);
         AnchorUi.recess(g, left + GRID_X, top + GRID_Y, GRID_SIZE, GRID_SIZE);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
+        super.extractRenderState(g);
         AnchorUi.header(g, font, left, top, title);
         int hovered = cellAt(mouseX, mouseY);
         boolean anyMissing = false;

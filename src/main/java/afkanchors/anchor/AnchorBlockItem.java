@@ -2,7 +2,9 @@ package afkanchors.anchor;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
@@ -26,6 +28,10 @@ public class AnchorBlockItem extends BlockItem {
             int limit = kind.limit();
             if (limit > 0 && AnchorRegistry.get(player.level().getServer()).count(kind, player.getUUID()) >= limit) {
                 player.sendOverlayMessage(Component.translatable("message.afkanchors.limit." + kind.key(), limit));
+                // the client knows nothing of the limit: it has set the block down and taken the item already
+                Inventory inventory = player.getInventory();
+                int slot = context.getHand() == InteractionHand.OFF_HAND ? Inventory.SLOT_OFFHAND : inventory.getSelectedSlot();
+                player.connection.send(inventory.createInventoryUpdatePacket(slot));
                 return InteractionResult.FAIL;
             }
         }

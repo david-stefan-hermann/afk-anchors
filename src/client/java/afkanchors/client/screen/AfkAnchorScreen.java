@@ -61,7 +61,7 @@ public class AfkAnchorScreen extends Screen {
 
     /** The text field takes the title's place, or sits on the skin line between its label and OK; hidden otherwise. */
     private void place() {
-        field.visible = editing != Editing.NONE;
+        field.setVisible(editing != Editing.NONE);
         if (editing == Editing.NAME) {
             field.setX(left + TITLE_X + 1);
             field.setY(top + TITLE_Y);
@@ -235,13 +235,14 @@ public class AfkAnchorScreen extends Screen {
     // ---- drawing -------------------------------------------------------------------------------------------------
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(g, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        super.extractBackground(g);
         AnchorUi.stone(g, left, top, WIDTH, HEIGHT);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
         boolean editable = open.editable();
         // the statue's name is the title; the pencil beside it renames the statue
         if (editing == Editing.NAME) {
@@ -295,7 +296,7 @@ public class AfkAnchorScreen extends Screen {
                     : Component.translatable("gui.afkanchors.afk.hours", PRESETS[i] / AfkAnchorEntry.TICKS_PER_HOUR);
             AnchorUi.button(g, font, x, y, PRESET_W, BUTTON_H, label, duration == PRESETS[i], AnchorUi.over(mouseX, mouseY, x, y, PRESET_W, BUTTON_H), editable);
         }
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+        super.extractRenderState(g);
     }
 
     /** The skin line: its label, the skin (or the text field while it is edited) in a recess, and Edit or OK. */

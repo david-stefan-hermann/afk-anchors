@@ -142,13 +142,13 @@ public final class DevClientHooks {
             case "cmd" -> minecraft.player.connection.sendCommand(action.argument().replace('+', ' '));
             case "key" -> {
                 int key = InputConstants.getKey("key.keyboard." + Character.toLowerCase(args[0].charAt(0))).getValue();
-                if (minecraft.gui.screen() != null) minecraft.gui.screen().keyPressed(new KeyEvent(key, key, 0));
+                if (minecraft.gui.screen() != null) minecraft.gui.screen().keyPressed(new KeyEvent(key, key, 0, false));
             }
             case "type" -> { // characters into the focused text field, then Enter
                 var screen = minecraft.gui.screen();
                 if (screen == null) return;
                 action.argument().codePoints().forEach(c -> screen.charTyped(new net.minecraft.client.input.CharacterEvent(c)));
-                screen.keyPressed(new KeyEvent(InputConstants.KEY_RETURN, 0, 0));
+                screen.keyPressed(new KeyEvent(InputConstants.KEY_RETURN, 0, 0, false));
             }
             case "skins" -> { // what the client knows of each player's skin
                 for (var p : minecraft.level.players()) {

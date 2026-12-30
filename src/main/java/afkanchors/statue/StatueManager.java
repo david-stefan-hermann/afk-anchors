@@ -17,6 +17,7 @@ import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ParticleStatus;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ClientDebugInfo;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.Relative;
@@ -100,7 +101,7 @@ public final class StatueManager {
         statue.snapTo(x, y, z, yaw, 0f);
         ids.add(profile.id());
         statues.put(entry.pos, statue);
-        server.getPlayerList().placeNewPlayer(new StatueConnection(), statue, new CommonListenerCookie(profile, 0, info, false));
+        server.getPlayerList().placeNewPlayer(new StatueConnection(), statue, new CommonListenerCookie(profile, 0, info, false, new ClientDebugInfo()));
         statue.teleportTo(level, x, y, z, Set.<Relative>of(), yaw, 0f, false);
         statue.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         statue.getAbilities().invulnerable = true;

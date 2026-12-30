@@ -1,6 +1,6 @@
 # AFK Anchors
 
-Farms that keep running while you are away, for Minecraft 26.3 (Fabric). A **Chunk Anchor** keeps chunks loaded and
+Farms that keep running while you are away, for Minecraft 26.4.1 (Fabric). A **Chunk Anchor** keeps chunks loaded and
 ticking with nobody near: furnaces, hoppers, redstone and crops run, but no mobs spawn there. Three sizes reach 1 x 1,
 3 x 3 and 5 x 5 chunks, and a map picks which of them load. An **AFK Anchor** puts a **statue** of you on top of
 itself: the game takes the statue for a player, so mobs spawn and despawn around it as they would around you, each
@@ -10,13 +10,13 @@ anchor on the server with a way there and to its settings. Everything is in its 
 
 > *"I never left. My statue says so."*
 
-![A Grand Chunk Anchor and an AFK Anchor with its statue](https://raw.githubusercontent.com/david-stefan-hermann/afk-anchors/26.3/docs/statue.png)
+![A Grand Chunk Anchor and an AFK Anchor with its statue](https://raw.githubusercontent.com/david-stefan-hermann/afk-anchors/26.4.1/docs/statue.png)
 
 ## Download
 
 Get `afkanchors-<version>.jar` from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/afk-anchors) or the
 [GitHub releases](https://github.com/david-stefan-hermann/afk-anchors/releases) and put it into `mods/` on the client and the server, next to Fabric API. Requires
-Minecraft 26.3, Fabric Loader 0.19.5+ and Java 25.
+Minecraft 26.4.1, Fabric Loader 0.20.1+ and Java 25.
 
 ## The guide book
 
@@ -27,7 +27,7 @@ right.
 
 This page follows the book chapter by chapter and adds the details that do not fit on its pages.
 
-![The guide book open on the AFK Anchor chapter](https://raw.githubusercontent.com/david-stefan-hermann/afk-anchors/26.3/docs/book.png)
+![The guide book open on the AFK Anchor chapter](https://raw.githubusercontent.com/david-stefan-hermann/afk-anchors/26.4.1/docs/book.png)
 
 ## Getting Started
 
@@ -74,7 +74,7 @@ B E B                                                     D Y D
   around players, so none spawn there. Several anchors may share a chunk; it stays loaded while any of them holds it.
 - Only the owner (or an operator) changes the map; others see it.
 - A name given to it in an anvil goes with it and shows in the Overview Scroll.
-- ![The map of a Grand Chunk Anchor](https://raw.githubusercontent.com/david-stefan-hermann/afk-anchors/26.3/docs/chunk-map.png)
+- ![The map of a Grand Chunk Anchor](https://raw.githubusercontent.com/david-stefan-hermann/afk-anchors/26.4.1/docs/chunk-map.png)
 
 ## AFK Anchor
 
@@ -95,15 +95,15 @@ O O O      O = obsidian
 - Set down, your statue appears on it, facing you, with your skin and the name "AFK Anchor" (or the name the anchor was
   given in an anvil), which shows when you look at it. It is a player logged in without a client: mobs spawn and despawn around it as around a player, it has its
   own mob cap and chunks load around it. While it is awake, the figure on the anchor's face glints.
-- It never moves, cannot be hurt (except by `/kill`, which sends it to sleep), monsters ignore it, and it is not in the
-  player list. It does not count when players sleep through the night.
+- It never moves, cannot be hurt (except by `/kill`, which sends it to sleep) or set on fire, takes no potion or beacon
+  effects, monsters ignore it, and it is not in the player list. It does not count when players sleep through the night.
 - Right-click the anchor or the statue opens its clock: the statue's name as its title (the pencil beside it renames
   the statue), its skin (*Edit* gives it another player's skin by their name, also on offline servers), its state (a click wakes it or sends it to sleep), and its active time: one
   hour more or less, or the presets 1 h, 8 h, 24 h and ∞. The time counts while the server runs; when it is up the
   statue falls asleep and its owner is told.
 - Asleep, the statue sits on its anchor as a mannequin: it loads no chunks and spawns no mobs.
 - Statues leave when the server stops and come back when it starts, with their time left.
-- ![The clock of an AFK Anchor](https://raw.githubusercontent.com/david-stefan-hermann/afk-anchors/26.3/docs/afk-anchor.png)
+- ![The clock of an AFK Anchor](https://raw.githubusercontent.com/david-stefan-hermann/afk-anchors/26.4.1/docs/afk-anchor.png)
 
 ## Overview Scroll
 
@@ -120,7 +120,7 @@ A black scroll that lists every anchor on the server.
   what it does (chunks loaded, awake and for how long, asleep). Text cut short shows in full under the mouse.
 - *Teleport* puts you beside the anchor, in any dimension.
 - *Edit* opens the anchor's map or clock from afar, for its owner (and operators), while you hold the scroll.
-- ![The Overview Scroll](https://raw.githubusercontent.com/david-stefan-hermann/afk-anchors/26.3/docs/scroll.png)
+- ![The Overview Scroll](https://raw.githubusercontent.com/david-stefan-hermann/afk-anchors/26.4.1/docs/scroll.png)
 
 ## Server
 
@@ -164,4 +164,4 @@ Source and issues: https://github.com/david-stefan-hermann/afk-anchors
 
 ## License
 
-MIT, see [LICENSE](https://github.com/david-stefan-hermann/afk-anchors/blob/26.3/LICENSE). By BaconCakeFactory.
+MIT, see [LICENSE](https://github.com/david-stefan-hermann/afk-anchors/blob/26.4.1/LICENSE). By BaconCakeFactory.

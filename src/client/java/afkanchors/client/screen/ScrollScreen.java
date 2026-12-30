@@ -147,15 +147,16 @@ public class ScrollScreen extends Screen {
     // ---- drawing -------------------------------------------------------------------------------------------------
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(g, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        super.extractBackground(g);
         AnchorUi.stone(g, left, top, WIDTH, HEIGHT);
         AnchorUi.recess(g, left + PAD, top + LIST_TOP, WIDTH - 2 * PAD, ROWS * ROW_H + 2);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
+        super.extractRenderState(g);
         AnchorUi.header(g, font, left, top, title);
         if (entries.isEmpty()) {
             AnchorUi.centred(g, font, Component.translatable("gui.afkanchors.scroll.empty"), left + WIDTH / 2, top + LIST_TOP + 5 * ROW_H, AnchorUi.SOFT);

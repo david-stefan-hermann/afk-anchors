@@ -22,8 +22,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -97,7 +97,7 @@ public final class AFKAnchors implements ModInitializer {
 
     /** Heavy, needs a pickaxe, pistons leave it alone: an anchor is not something to shove around. */
     private static BlockBehaviour.Properties anchorProps(BlockBehaviour.Properties props) {
-        return props.mapColor(MapColor.COLOR_BLUE).strength(3.5f, 1200.0f).sound(SoundType.LODESTONE)
+        return props.mapColor(MapColor.COLOR_BLUE).strength(3.5f, 1200.0f).sound(BlockSoundSets.LODESTONE)
                 .requiresCorrectToolForDrops().pushReaction(PushReaction.IMMOVEABLE);
     }
 

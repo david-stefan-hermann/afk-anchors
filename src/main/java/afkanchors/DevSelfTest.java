@@ -8,18 +8,25 @@ import afkanchors.chunk.ChunkTickets;
 import afkanchors.net.AnchorNetwork;
 import afkanchors.statue.AfkStatuePlayer;
 import afkanchors.statue.Sleepers;
+import afkanchors.statue.StatueConnection;
 import afkanchors.statue.StatueManager;
 import afkanchors.anchor.AfkAnchorBlock;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.Mannequin;
 import net.minecraft.world.phys.AABB;
 import afkanchors.statue.StatueProfiles;
+import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
+import net.minecraft.network.protocol.game.ClientboundSetPlayerInventoryPacket;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.LevelResource;
 import com.mojang.authlib.GameProfile;
@@ -36,8 +43,12 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
+import net.minecraft.server.network.ClientDebugInfo;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
@@ -294,6 +305,47 @@ public final class DevSelfTest {
             level.removeBlock(second, false);
             level.removeBlock(bobs, false);
         });
+        now("a refused placement corrects the client's item count", () -> {
+            Config.Values values = new Config.Values();
+            setField(values, "maxChunkAnchorsPerPlayer", 1);
+            setField(values, "maxAfkAnchorsPerPlayer", 1);
+            Config.set(values);
+            place(AFKAnchors.CHUNK_ANCHOR, first, alice);
+            place(AFKAnchors.AFK_ANCHOR, bobs, alice);
+            List<Packet<?>> sent = new ArrayList<>();
+            ServerGamePacketListenerImpl usual = alice.connection;
+            alice.connection = new ServerGamePacketListenerImpl(server, new StatueConnection(), alice,
+                    new CommonListenerCookie(alice.getGameProfile(), 0, ClientInformation.createDefault(), false, new ClientDebugInfo())) {
+                @Override
+                public void send(Packet<?> packet) {
+                    sent.add(packet);
+                }
+            };
+            for (Item item : List.of(AFKAnchors.CHUNK_ANCHOR_ITEM, AFKAnchors.GREATER_CHUNK_ANCHOR_ITEM, AFKAnchors.GRAND_CHUNK_ANCHOR_ITEM, AFKAnchors.AFK_ANCHOR_ITEM)) {
+                for (InteractionHand hand : InteractionHand.values()) {
+                    for (GameType mode : List.of(GameType.SURVIVAL, GameType.CREATIVE)) {
+                        sent.clear();
+                        alice.gameMode.changeGameModeForPlayer(mode);
+                        alice.getInventory().setSelectedSlot(3);
+                        alice.setItemInHand(hand, new ItemStack(item, 5));
+                        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(second.below()), Direction.UP, second.below(), false);
+                        InteractionResult result = alice.gameMode.useItemOn(alice, level, alice.getItemInHand(hand), hand, hit);
+                        int slot = hand == InteractionHand.OFF_HAND ? Inventory.SLOT_OFFHAND : 3;
+                        check(item + ", " + hand + ", " + mode + ": refused, the client is told it still has 5", result == InteractionResult.FAIL
+                                && level.getBlockState(second).isAir() && alice.getItemInHand(hand).getCount() == 5
+                                && sent.stream().anyMatch(p -> p instanceof ClientboundSetPlayerInventoryPacket s && s.slot() == slot
+                                && s.contents().is(item) && s.contents().getCount() == 5), result + ", " + sent.size() + " packets");
+                        alice.setItemInHand(hand, ItemStack.EMPTY);
+                    }
+                }
+            }
+            alice.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+            alice.getInventory().setSelectedSlot(0);
+            alice.connection = usual;
+            Config.set(new Config.Values());
+            level.removeBlock(first, false);
+            level.removeBlock(bobs, false);
+        });
     }
 
     private void statues() {
@@ -353,6 +405,33 @@ public final class DevSelfTest {
                     }
                     server.setDifficulty(Difficulty.PEACEFUL, true);
                 });
+        for (String source : List.of("lightning_bolt ~ ~ ~", "arrow ~ ~1 ~ {Motion:[0.0,-1.0,0.0],Fire:200s}", "small_fireball ~ ~1 ~ {Motion:[0.0,-0.5,0.0]}",
+                "area_effect_cloud ~ ~ ~ {Radius:2f,Duration:40,WaitTime:0,potion_contents:{potion:\"minecraft:poison\"}}")) {
+            String name = source.substring(0, source.indexOf(' '));
+            step(name + " on the statue",
+                    () -> command(StatueManager.statue(where), "summon " + source),
+                    () -> false, 60,
+                    () -> checkUntouched(name, StatueManager.statue(where)));
+        }
+        for (Block block : List.of(Blocks.FIRE, Blocks.LAVA, Blocks.POWDER_SNOW)) {
+            step(block + " around the statue",
+                    () -> {
+                        level.setBlockAndUpdate(pos.above(), block.defaultBlockState());
+                        StatueManager.statue(where).doTick(); // nothing ticks it by itself; even then it must not catch fire
+                    },
+                    () -> false, 40,
+                    () -> {
+                        checkUntouched(block.toString(), StatueManager.statue(where));
+                        level.removeBlock(pos.above(), false);
+                    });
+        }
+        now("effects and fire set from outside", () -> {
+            AfkStatuePlayer statue = StatueManager.statue(where);
+            check("the statue takes no effect", !statue.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 200)), "");
+            statue.forceAddEffect(new MobEffectInstance(MobEffects.GLOWING, 200), null);
+            statue.igniteForSeconds(8);
+            checkUntouched("igniting by code", statue);
+        });
         step("the statue's time runs out",
                 () -> registry().afkAnchor(where).remainingTicks = 40,
                 () -> StatueManager.statue(where) == null && sleepers(pos).size() == 2, 400,
@@ -512,6 +591,16 @@ public final class DevSelfTest {
                     server.getPlayerList().saveAll();
                     check("no player file for the statue", !Files.exists(server.getWorldPath(LevelResource.PLAYER_DATA_DIR).resolve(id[0] + ".dat")), "");
                 });
+    }
+
+    private void command(AfkStatuePlayer statue, String command) {
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withLevel(statue.level()).withPosition(statue.position()), command);
+    }
+
+    private void checkUntouched(String by, AfkStatuePlayer statue) {
+        check(by + ": the statue does not burn or freeze, has no effect and is unhurt", !statue.isOnFire() && statue.getRemainingFireTicks() <= 0
+                && statue.getTicksFrozen() == 0 && statue.getActiveEffects().isEmpty() && statue.getHealth() == statue.getMaxHealth(),
+                statue.getRemainingFireTicks() + " " + statue.getTicksFrozen() + " " + statue.getActiveEffects() + " " + statue.getHealth());
     }
 
     private List<Entity> sleepers(BlockPos pos) {

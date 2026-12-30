@@ -5,7 +5,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
@@ -18,9 +18,9 @@ import net.minecraft.world.level.material.MapColor;
  * chunks near the player get a picture; under a ceiling (the Nether) the picture is of the anchor's level.
  */
 public final class ChunkTile implements AutoCloseable {
-    private final DynamicTexture texture;
+    private final TextureResources texture;
 
-    private ChunkTile(DynamicTexture texture) {
+    private ChunkTile(TextureResources texture) {
         this.texture = texture;
     }
 
@@ -52,7 +52,7 @@ public final class ChunkTile implements AutoCloseable {
                 image.setPixel(x, z, 0xFF000000 | (r << 16) | (gr << 8) | b);
             }
         }
-        return new ChunkTile(new DynamicTexture(() -> "AFK Anchors map tile", image));
+        return new ChunkTile(TextureResources.from2dImage(() -> "AFK Anchors map tile", image));
     }
 
     /** The y of the block seen from above: the surface, or under a ceiling the first block below the anchor's level. */
@@ -64,7 +64,7 @@ public final class ChunkTile implements AutoCloseable {
     }
 
     public void draw(GuiGraphicsExtractor g, int x, int y, int size) {
-        g.blit(texture.getTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST),
+        g.blit(texture.textureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST),
                 x, y, x + size, y + size, 0f, 1f, 0f, 1f);
     }
 
